@@ -5,8 +5,8 @@
 ### 1. 生成
 
 ```shell
-md5 ddd-scaffold-lite-1.1.pom > ddd-scaffold-lite-1.1.pom.md5
-shasum ddd-scaffold-lite-1.1.pom > ddd-scaffold-lite-1.1.pom.sha1
+md5 ddd-scaffold-lite-1.21.pom > ddd-scaffold-lite-1.21.pom.md5
+shasum ddd-scaffold-lite-1.21.pom > ddd-scaffold-lite-1.21.pom.sha1
 ```
 
 ```shell

@@ -8,6 +8,7 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>${rootArtifactId}-api</module>
         <module>${rootArtifactId}-app</module>
         <module>${rootArtifactId}-domain</module>
         <module>${rootArtifactId}-trigger</module>

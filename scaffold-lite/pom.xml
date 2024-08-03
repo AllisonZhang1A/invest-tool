@@ -5,8 +5,9 @@
 
     <groupId>io.github.fuzhengwei</groupId>
     <artifactId>ddd-scaffold-lite</artifactId>
-    <version>1.1</version>
-    <packaging>maven-archetype</packaging>
+    <version>1.21</version>
+<!--    <packaging>maven-archetype</packaging>-->
+    <packaging>jar</packaging>
 
     <name>ddd-scaffold-lite</name>
 
@@ -72,27 +73,27 @@
                         </goals>
                         <configuration>
                             <additionalparam>-Xdoclint:none</additionalparam>
-<!--                            <javadocExecutable>-->
-<!--                                /Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home/bin/javadoc-->
-<!--                            </javadocExecutable>-->
+                            <javadocExecutable>
+                                /Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home/bin/javadoc
+                            </javadocExecutable>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
-            <!--  <plugin>-->
-            <!--      <groupId>org.apache.maven.plugins</groupId>-->
-            <!--      <artifactId>maven-gpg-plugin</artifactId>-->
-            <!--      <version>1.5</version>-->
-            <!--      <executions>-->
-            <!--           <execution>-->
-            <!--              <id>sign-artifacts</id>-->
-            <!--              <phase>verify</phase>-->
-            <!--              <goals>-->
-            <!--                  <goal>sign</goal>-->
-            <!--              </goals>-->
-            <!--          </execution>-->
-            <!--      </executions>-->
-            <!--  </plugin>-->
+              <plugin>
+                  <groupId>org.apache.maven.plugins</groupId>
+                  <artifactId>maven-gpg-plugin</artifactId>
+                  <version>1.5</version>
+                  <executions>
+                       <execution>
+                          <id>sign-artifacts</id>
+                          <phase>verify</phase>
+                          <goals>
+                              <goal>sign</goal>
+                          </goals>
+                      </execution>
+                  </executions>
+              </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
@@ -124,9 +125,9 @@
                                 </goals>
                                 <configuration>
                                     <additionalparam>-Xdoclint:none</additionalparam>
-<!--                                    <javadocExecutable>-->
-<!--                                        /Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home/bin/javadoc-->
-<!--                                    </javadocExecutable>-->
+                                    <javadocExecutable>
+                                        /Library/Java/JavaVirtualMachines/jdk1.8.0_311.jdk/Contents/Home/bin/javadoc
+                                    </javadocExecutable>
                                 </configuration>
                             </execution>
                         </executions>
