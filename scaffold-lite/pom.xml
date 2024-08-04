@@ -4,8 +4,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.fuzhengwei</groupId>
-    <artifactId>ddd-scaffold-lite</artifactId>
-    <version>1.21</version>
+    <artifactId>ddd-scaffold-lite-v2</artifactId>
+    <version>2.0</version>
 <!--    <packaging>maven-archetype</packaging>-->
     <packaging>jar</packaging>
 
