@@ -5,13 +5,14 @@
 ### 1. 生成
 
 ```shell
-md5 ddd-scaffold-lite-v2-2.0.pom > ddd-scaffold-lite-v2-2.0.pom.md5
-shasum ddd-scaffold-lite-v2-2.0.pom > ddd-scaffold-lite-v2-2.0.pom.sha1
+md5 ddd-scaffold-lite-2.3.pom > ddd-scaffold-lite-2.3.pom.md5
+shasum ddd-scaffold-lite-2.3.pom > ddd-scaffold-lite-2.3.pom.sha1
 ```
 
 ```shell
 mvn clean install
 ```
+- 先发jar 后发maven-archetype 注意发布jar到maven仓库需要等待
 
 ```shell
 mvn clean install net.ju-n.maven.plugins:checksum-maven-plugin:1.2:artifacts
