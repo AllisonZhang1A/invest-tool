@@ -5,7 +5,7 @@
 
     <groupId>io.github.fuzhengwei</groupId>
     <artifactId>ddd-scaffold-lite-v2</artifactId>
-    <version>2.1</version>
+    <version>2.4</version>
     <packaging>maven-archetype</packaging>
 <!--    <packaging>jar</packaging>-->
 
