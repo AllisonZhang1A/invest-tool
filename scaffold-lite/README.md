@@ -1,5 +1,9 @@
 # xfg-frame-archetype - DDD 脚手架
 
+**主要**：提供了在线版，可直接使用 [https://bugstack.cn/md/road-map/ddd-archetype-maven.html](https://bugstack.cn/md/road-map/ddd-archetype-maven.html)
+
+**提示**：本地构建，可注释掉 pom.xml 中的提示给你报错的配置。那些是为了发包使用的，你本机缺少则没法构建。但可以注释掉。如果你干了很久，还没干懂。可以找技术暖男小傅哥(fustack)
+
 ## 1. 脚手架安装使用
 
 ### 1. 生成
