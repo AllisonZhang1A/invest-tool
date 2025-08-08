@@ -2,18 +2,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cn.bugstack</groupId>
-    <artifactId>xfg-frame-archetype-lite</artifactId>
+    <groupId>cn.zhang</groupId>
+    <artifactId>invest-tool</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>xfg-frame-archetype-lite-app</module>
-        <module>xfg-frame-archetype-lite-domain</module>
-        <module>xfg-frame-archetype-lite-trigger</module>
-        <module>xfg-frame-archetype-lite-infrastructure</module>
-        <module>xfg-frame-archetype-lite-types</module>
-        <module>xfg-frame-archetype-lite-api</module>
+        <module>invest-tool-app</module>
+        <module>invest-tool-domain</module>
+        <module>invest-tool-trigger</module>
+        <module>invest-tool-infrastructure</module>
+        <module>invest-tool-types</module>
+        <module>invest-tool-api</module>
     </modules>
 
     <properties>
@@ -24,14 +24,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <developers>
-        <developer>
-            <name>xiaofuge</name>
-            <email>184172133@qq.com</email>
-            <organization>fuzhengwei</organization>
-            <organizationUrl>https://github.com/fuzhengwei</organizationUrl>
-        </developer>
-    </developers>
+   
 
     <licenses>
         <license>
@@ -104,23 +97,23 @@
 
             <!-- 工程模块 -->
             <dependency>
-                <groupId>cn.bugstack</groupId>
-                <artifactId>xfg-frame-archetype-lite-domain</artifactId>
+                <groupId>cn.zhang</groupId>
+                <artifactId>invest-tool-domain</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
             <dependency>
-                <groupId>cn.bugstack</groupId>
-                <artifactId>xfg-frame-archetype-lite-infrastructure</artifactId>
+                <groupId>cn.zhang</groupId>
+                <artifactId>invest-tool-infrastructure</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
             <dependency>
-                <groupId>cn.bugstack</groupId>
-                <artifactId>xfg-frame-archetype-lite-types</artifactId>
+                <groupId>cn.zhang</groupId>
+                <artifactId>invest-tool-types</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
             <dependency>
-                <groupId>cn.bugstack</groupId>
-                <artifactId>xfg-frame-archetype-lite-trigger</artifactId>
+                <groupId>cn.zhang</groupId>
+                <artifactId>invest-tool-trigger</artifactId>
                 <version>1.0-SNAPSHOT</version>
             </dependency>
         </dependencies>
@@ -180,7 +173,7 @@
         <profile>
             <id>prod</id>
             <properties>
-                <java_jvm>-Xms6G -Xmx6G -server  -XX:MaxPermSize=256M -Xss256K -Dspring.profiles.active=release -XX:+DisableExplicitGC -XX:+UseG1GC  -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/export/Logs/fq-mall-activity-app -Xloggc:/export/Logs/xfg-frame-archetype-lite-boot/gc-xfg-frame-archetype-lite-boot.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps</java_jvm>
+                <java_jvm>-Xms6G -Xmx6G -server  -XX:MaxPermSize=256M -Xss256K -Dspring.profiles.active=release -XX:+DisableExplicitGC -XX:+UseG1GC  -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/export/Logs/invest-tool-boot -Xloggc:/export/Logs/invest-tool-boot/gc-invest-tool-boot.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps</java_jvm>
                 <profileActive>prod</profileActive>
             </properties>
         </profile>

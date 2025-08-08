@@ -1,5 +1,0 @@
-spring:
-  config:
-    name: xfg-frame-archetype-lite-app
-  profiles:
-    active: dev
