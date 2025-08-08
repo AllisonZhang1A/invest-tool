@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.zhang.infrastructure.dao.IAssetDao">
+
+    <!-- 资产表 -->
+    <resultMap id="AssetResultMap" type="cn.zhang.infrastructure.dao.po.AssetPO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="amount" property="amount" jdbcType="DECIMAL"/>
+        <result column="type" property="type" jdbcType="VARCHAR"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="weight" property="weight" jdbcType="DECIMAL"/>
+        <result column="change_percentage" property="changePercentage" jdbcType="DECIMAL"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <!-- 资产历史记录表 -->
+    <resultMap id="AssetHistoryResultMap" type="cn.zhang.infrastructure.dao.po.AssetHistoryPO">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="asset_id" property="assetId" jdbcType="BIGINT"/>
+        <result column="amount" property="amount" jdbcType="DECIMAL"/>
+        <result column="record_time" property="recordTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 插入资产 -->
+    <insert id="insert" parameterType="cn.zhang.infrastructure.dao.po.AssetPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO asset (
+            name, amount, type, remark, weight, change_percentage, create_time, update_time, user_id
+        ) VALUES (
+            #{name}, #{amount}, #{type}, #{remark}, #{weight}, #{changePercentage}, #{createTime}, #{updateTime}, #{userId}
+        )
+    </insert>
+
+    <!-- 更新资产 -->
+    <update id="update" parameterType="cn.zhang.infrastructure.dao.po.AssetPO">
+        UPDATE asset SET
+            name = #{name},
+            amount = #{amount},
+            type = #{type},
+            remark = #{remark},
+            weight = #{weight},
+            change_percentage = #{changePercentage},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除资产 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM asset WHERE id = #{id}
+    </delete>
+
+    <!-- 根据ID查询资产 -->
+    <select id="selectById" parameterType="java.lang.Long" resultMap="AssetResultMap">
+        SELECT * FROM asset WHERE id = #{id}
+    </select>
+
+    <!-- 根据用户ID查询所有资产 -->
+    <select id="selectByUserId" parameterType="java.lang.Long" resultMap="AssetResultMap">
+        SELECT * FROM asset WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据用户ID和类型查询资产 -->
+    <select id="selectByUserIdAndType" resultMap="AssetResultMap">
+        SELECT * FROM asset 
+        WHERE user_id = #{userId} AND type = #{type} 
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 检查资产名称是否存在 -->
+    <select id="countByNameAndUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM asset 
+        WHERE name = #{name} AND user_id = #{userId}
+    </select>
+
+    <!-- 计算用户总资产 -->
+    <select id="sumAmountByUserId" parameterType="java.lang.Long" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM asset WHERE user_id = #{userId}
+    </select>
+
+    <!-- 插入资产历史记录 -->
+    <insert id="insertHistory" parameterType="cn.zhang.infrastructure.dao.po.AssetHistoryPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO asset_history (
+            asset_id, amount, record_time
+        ) VALUES (
+            #{assetId}, #{amount}, #{recordTime}
+        )
+    </insert>
+
+    <!-- 查询资产历史记录 -->
+    <select id="selectHistoryByAssetId" resultMap="AssetHistoryResultMap">
+        SELECT * FROM asset_history 
+        WHERE asset_id = #{assetId}
+        <if test="startTime != null">
+            AND record_time >= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND record_time <= #{endTime}
+        </if>
+        ORDER BY record_time ASC
+    </select>
+
+</mapper>
